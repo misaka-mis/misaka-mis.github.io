@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微信直付 · 离线效率工具与自动化模板发货站</title>
+<meta name="description" content="零平台手续费，微信扫码直付 ¥1.99 起，添加微信 sakurakouji01 秒发完整离线 Excel/Python/HTML 发货包。">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#0f172a;color:#e2e8f0;line-height:1.6}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;margin-bottom:16px}
+h1,h2{color:#38bdf8;margin-top:0}
+.sku{border:1px solid #334155;border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#0f172a}
+.sku.active{border-color:#38bdf8;background:#0c4a6e}
+.price{font-size:20px;font-weight:800;color:#4ade80;white-space:nowrap;margin-left:12px}
+.qr-wrap{text-align:center;background:#fff;border-radius:12px;padding:16px;max-width:300px;margin:14px auto}
+.qr-wrap img{width:100%;max-width:260px;border-radius:8px;display:block;margin:0 auto}
+.btn{display:inline-block;background:#0284c7;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;text-decoration:none}
+.muted{color:#94a3b8;font-size:13px}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>微信直付 · 离线工具包极速发货站</h1>
+  <p>点击选择下方任意套餐，微信扫码付款后添加交付微信 <strong>sakurakouji01</strong> 发送「付款截图 + 套餐名」，立即发送完整 <code>.zip</code> 离线发货包。</p>
+  <div id="skus"></div>
+</div>
+
+<div class="card" id="checkout-box">
+  <h2 id="sel-title">已选：全部 5 套完整源码+Excel+手册全家桶（¥19.90）</h2>
+  <div class="qr-wrap">
+    <img src="../assets/wechat_pay_qr.jpg" alt="微信收款码">
+    <div style="color:#0f172a;font-weight:700;margin-top:8px">推荐使用微信支付</div>
+  </div>
+  <div style="text-align:center;margin-top:12px">
+    <button class="btn" onclick="copyWx()">一键复制交付微信号：sakurakouji01</button>
+    <a class="btn" style="background:#334155;margin-left:8px" href="https://misaka-mis.github.io/">返回免费工具导航</a>
+  </div>
+  <ol style="margin-top:16px">
+    <li>微信扫描上方二维码，支付当前所选套餐金额（零平台抽成，即刻生效）。</li>
+    <li>添加微信 <strong>sakurakouji01</strong>，备注或发送「付款截图 + 套餐名」。</li>
+    <li>确认后立即发送对应 <code>.zip</code> 离线发货包（含 Excel 自动公式模板 / 离线 HTML / Python 脚本 / PDF 图文教程）。</li>
+  </ol>
+  <p class="muted">透明声明：全套工具包由 AI 辅助研发，均已通过本地公式校验与自动化测试；虚拟数字商品一经发货不支持无理由退款。</p>
+</div>
+
+<script>
+const SKUS={
+  ecommerce:{name:"2026 电商副业与小微生意利润核算及进销存自动模板+图文手册",price:"1.99",desc:"4表联动算真实净利润 + VLOOKUP SKU成本与扣点 + 退货损耗核算"},
+  thesis:{name:"2026 本科研究生毕业论文排版避坑指南+格式自检表与LaTeX模板包",price:"2.99",desc:"7大高频扣分点自动打分表 + XeLaTeX 中文模板 + PDF避坑手册"},
+  hr:{name:"2026 Excel/WPS 考勤排班与自动算薪全套模板+公式避坑教程",price:"1.99",desc:"5表联动自动核算应发工资 + 可打印工资条 + 公式报错排查"},
+  solobiz:{name:"独立开发者/自由职业者 多币种账单清洗与财务利润看板 Pro v1.1",price:"9.90",desc:"6表联动Excel(示例+空白) + 离线HTML经营看板 + Python清洗脚本"},
+  geo:{name:"网站 AI Agent 友好度与 GEO/llms.txt 自动体检工具包 v1.0",price:"9.90",desc:"一键探测 llms.txt/robots.txt + 标准优化模板 + 中文HTML体检报告"},
+  all:{name:"全部 5 套完整源码 + Excel 模板 + 图文手册打包全家桶",price:"19.90",desc:"一次打包带走上述全部 5 套离线工具包（立省 ¥6.77）"}
+};
+const params=new URLSearchParams(location.search);
+let current=SKUS[params.get("sku")]?params.get("sku"):"all";
+function render(){
+  document.getElementById("skus").innerHTML=Object.entries(SKUS).map(([k,v])=>`
+    <div class="sku ${k===current?'active':''}" onclick="pick('${k}')">
+      <div><strong>${v.name}</strong><div class="muted">${v.desc}</div></div>
+      <div class="price">¥${v.price}</div>
+    </div>`).join("");
+  const s=SKUS[current];
+  document.getElementById("sel-title").textContent=`已选：${s.name}（¥${s.price}）`;
+}
+function pick(k){current=k;history.replaceState(null,"","?sku="+k);render();}
+function copyWx(){navigator.clipboard.writeText("sakurakouji01");alert("已复制微信号：sakurakouji01");}
+render();
+</script>
+</body>
+</html>

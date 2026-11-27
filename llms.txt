@@ -2,7 +2,7 @@
 > 10 free, zero-dependency, 100% client-side productivity & developer tools.
 
 - Portal: https://misaka-mis.github.io/
-- Support / Custom Automation: https://afdian.com/a/dismuse
+- Direct WeChat Checkout (¥1.99+): https://misaka-mis.github.io/pay/
 
 ## Tools
 1. Ecommerce Profit Calculator: https://misaka-mis.github.io/ecommerce-profit-calc/
