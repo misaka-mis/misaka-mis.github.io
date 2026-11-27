@@ -1,0 +1,17 @@
+# Misaka-Mis Free Web Tools Portal
+> 10 free, zero-dependency, 100% client-side productivity & developer tools.
+
+- Portal: https://misaka-mis.github.io/
+- Support / Custom Automation: https://afdian.com/a/dismuse
+
+## Tools
+1. Ecommerce Profit Calculator: https://misaka-mis.github.io/ecommerce-profit-calc/
+2. China Payroll & Tax Calculator: https://misaka-mis.github.io/cn-payroll-tax-calc/
+3. WeChat/Alipay Bill Cleaner: https://misaka-mis.github.io/solobiz-bill-cleaner/
+4. Chinese Thesis Format Checker: https://misaka-mis.github.io/cn-thesis-checker/
+5. MCP Config Validator: https://misaka-mis.github.io/mcp-config-validator/
+6. GEO Agent Audit Lite: https://misaka-mis.github.io/geo-agent-audit-lite/
+7. LLM Prompt Cost Estimator: https://misaka-mis.github.io/prompt-cost-estimator/
+8. CN Invoice Title & RMB Uppercase: https://misaka-mis.github.io/cn-invoice-title-fmt/
+9. Markdown WeChat Formatter: https://misaka-mis.github.io/markdown-wechat-fmt/
+10. Cron CN Explainer: https://misaka-mis.github.io/cron-cn-explainer/
